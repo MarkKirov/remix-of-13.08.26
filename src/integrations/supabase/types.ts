@@ -23,6 +23,7 @@ export type Database = {
           phone: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           agreed_to_policy?: boolean
           created_at?: string
