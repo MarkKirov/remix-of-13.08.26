@@ -239,8 +239,8 @@ test("men's relaxing massage comes second at 3000 rubles", () => {
   assert.equal(massagePageProcedures.filter(item => item.name === "Расслабляющий массаж мужской").length, 1);
 });
 
-test("massage page contains 17 body variants, five face variants, wrapping and phytobarrel without the general manual massage item", () => {
-  assert.equal(massagePageProcedures.length, 23);
+test("massage page contains 17 body variants, four face variants and phytobarrel without the general manual massage item", () => {
+  assert.equal(massagePageProcedures.length, 22);
   assert.equal(massagePageProcedures.some(item => item.name === "Обёртывание тела"), false);
   assert.equal(massagePageProcedures.at(-1)?.name, "Кедровая фитобочка с травами");
   assert.equal(massagePageProcedures.some(item => item.name === "Ручной эстетический массаж"), false);
@@ -249,13 +249,21 @@ test("massage page contains 17 body variants, five face variants, wrapping and p
 });
 
 const additionalMassagePrices = [
-  ["Буккально-скульптурный массаж лица", "от 2 500 ₽"],
+  ["Классический массаж лица", "от 1 200 ₽"],
   ["Буккальный массаж лица", "от 1 700 ₽"],
-  ["Классический массаж лица + банки", "от 1 200 ₽"],
+  ["Скульптурно-буккальный массаж лица", "от 2 500 ₽"],
   ["Массаж лица Шиацу (точечный)", "от 1 000 ₽"],
-  ["Скульптурный массаж лица", "от 1 800 ₽"],
   ["Кедровая фитобочка с травами", "от 800 ₽"],
 ];
+
+test("face massage contains only the four requested variants in order", () => {
+  assert.deepEqual(massagePageProcedures.filter(item => item.name.includes("лица")).map(item => item.name), [
+    "Классический массаж лица",
+    "Буккальный массаж лица",
+    "Скульптурно-буккальный массаж лица",
+    "Массаж лица Шиацу (точечный)",
+  ]);
+});
 
 for (const [name, price] of additionalMassagePrices) {
   test(`additional massage page starting price: ${name}`, () => {
