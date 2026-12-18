@@ -1,4 +1,5 @@
 # Lead delivery repair
+- [x] Correct and verify the facial technique list in the homepage massage dialog as well as the massage page.
 - [x] Update facial massage to the four approved variants, preserving prices; verify page and appointment buttons.
 - [x] Reproduce submission failure on the main domain.
 - [x] Repair request storage and verify a test entry; remove only that test row.

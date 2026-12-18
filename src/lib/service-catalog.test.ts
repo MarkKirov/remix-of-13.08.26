@@ -265,6 +265,12 @@ test("face massage contains only the four requested variants in order", () => {
   ]);
 });
 
+test("homepage manual massage description lists the same four facial techniques in order", () => {
+  const manual = massageProcedures.find(item => item.name === "Ручной эстетический массаж");
+  assert.ok(manual?.description);
+  assert.equal(manual.description.split("Массаж лица:\n")[1], "• классический\n• буккальный\n• скульптурно-буккальный\n• шиацу");
+});
+
 for (const [name, price] of additionalMassagePrices) {
   test(`additional massage page starting price: ${name}`, () => {
     const matches = massagePageProcedures.filter(item => item.name === name);
